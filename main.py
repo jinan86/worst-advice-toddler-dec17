@@ -35,6 +35,14 @@ def validate(line: str) -> None:
             raise ValueError(f"missing required beat: {marker!r}")
     if not line.endswith("FaceTimed my boss."):
         raise ValueError("punchline must end the line")
+    # Structure check added after the first local run: the advice must be
+    # a quoted clause before the colon, the consequence after it, so the
+    # line cannot drift into a plain statement with no advice in it.
+    advice, sep, consequence = line.partition("': ")
+    if not sep or not advice.startswith("'Just give her"):
+        raise ValueError("line must open with the quoted advice")
+    if "ordered" not in consequence or "boss" not in consequence:
+        raise ValueError("consequence must name the order and the boss")
 
 
 def main() -> int:

@@ -22,7 +22,9 @@ validating it against the 1–140 character, single-line gate:
 - It is a fresh angle — toddler plus unlocked phone — rather than the
   stock confessions (fake it till you make it, follow your heart,
   buy the dip) a field this size will be full of.
-- At well under the 140-character cap, every word earns its place.
+- At 91 characters, well under the 140-character cap, every word
+  earns its place; `main.py` also validates the quoted-advice /
+  consequence structure so the line cannot drift off-subject.
 
 ## License
 
